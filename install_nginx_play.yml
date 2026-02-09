@@ -1,0 +1,22 @@
+-
+ name: Install nginx and start it and deploy a html page
+ hosts: prd
+ become: yes
+ tasks:
+
+   - name: install nginx
+     apt:
+       name: nginx
+       state: latest
+
+   - name: start nginx
+     service:
+       name: nginx
+       state: started
+       enabled: yes
+
+   - name: deploy static html webpage
+     copy: 
+       src: index.html
+       dest: /var/www/html
+

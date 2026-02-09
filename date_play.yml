@@ -1,0 +1,11 @@
+-
+ name : dates playbooks
+ hosts : all
+ tasks : 
+  
+   - name: show dates
+     command: date
+
+   - name: show uptime
+     command: uptime
+
